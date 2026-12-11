@@ -1,6 +1,6 @@
 # callcenter-synth — syntetická datová sada pro Linku
 
-Zdroj pravdy: `../Prompts/00-CALLCENTER_IMMERSE_PLAN.md` (§6). Výstup podle `contracts/dataset.md`
+Zdroj pravdy: plán Immerse (mimo repo), §6. Výstup podle `contracts/dataset.md`
 (kopie z `../linka/contracts/dataset.md`; měnit jen se souhlasem Directora a v obou repech naráz).
 Odchylka od lang.md: žádná. Texty dat česky, kód anglicky.
 
@@ -31,4 +31,5 @@ Dlouhé běhy (`gen`) přes `nohup` + `disown`, log a PID do `run/` (gitignore).
 - Historie: všední den ~1 650 hovorů (ne 1 900), aby tok dne 13:30–15:30 seděl na ~130/h (plán §6.4).
 
 ## Endpointy
-Chat LLM a TTS na L40S přes ssh tunel; adresy v `.env` (vzor `.env.example`). GPU okno jen přes `qctl` (profil B).
+Chat LLM a TTS na GPU stroji přes lokální ssh tunel; adresy v `.env` (vzor `.env.example`), výchozí `127.0.0.1`. GPU okno řídí Director.
+Repo je veřejné: žádné IP kromě 127.0.0.1, domovské/svazkové cesty, ssh aliasy, klíče, e-maily ani jména skutečných operátorů. Výstup sady je argument CLI.

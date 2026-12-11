@@ -34,23 +34,23 @@ RES_DESC = {
 SENT = {-2: "velmi rozzlobený", -1: "nespokojený", 0: "neutrální", 1: "spokojený", 2: "velmi spokojený"}
 
 INCIDENT_A_CTX = {
-    "pre": ("Zákazníkovi nejde internet ani televize, na modemu WX-300 bliká oranžově kontrolka Internet. "
+    "pre": ("Volajícímu nejde internet ani televize, na modemu WX-300 bliká oranžově kontrolka Internet. "
             "Operátor o žádné hromadné poruše neví. Zkouší restart modemu a kontrolu kabelů, nic nepomůže, "
             "a tak případ předá technické podpoře. O typu připojení ani o Vzdálené správě se v hovoru nemluví."),
-    "self_found": ("Zákazníkovi nejde internet ani televize, na modemu WX-300 bliká oranžově kontrolka Internet. "
+    "self_found": ("Volajícímu nejde internet ani televize, na modemu WX-300 bliká oranžově kontrolka Internet. "
                    "Restart nepomůže. Operátor dlouho hledá a nakonec ve Vzdálené správě najde typ připojení "
                    "přepnutý na Automaticky, přepne ho na VDSL, uloží a modem restartuje na dálku."),
-    "fix": ("Zákazníkovi nejde internet ani televize, na modemu WX-300 bliká oranžově kontrolka Internet. "
+    "fix": ("Volajícímu nejde internet ani televize, na modemu WX-300 bliká oranžově kontrolka Internet. "
             "Operátor ví, že dnes jde o známý problém po aktualizaci firmwaru: ve Vzdálené správě přepne typ "
             "připojení z Automaticky na VDSL, uloží, restartuje modem na dálku a ověří zelenou kontrolku."),
-    "offline": ("Zákazníkovi nejde internet ani televize, na modemu WX-300 bliká oranžově kontrolka Internet. "
+    "offline": ("Volajícímu nejde internet ani televize, na modemu WX-300 bliká oranžově kontrolka Internet. "
                 "Operátor chce změnit typ připojení ve Vzdálené správě, ale modem se tam nehlásí. Restart nepomůže, "
                 "operátor případ eskaluje technické podpoře."),
 }
 INCIDENT_B_CTX = {
-    "pre": ("Zákaznici nebo zákazníkovi dnes ráno odešlo inkaso za fakturu dvakrát. Operátor obě platby vidí, "
+    "pre": ("Volajícímu dnes ráno odešlo inkaso za fakturu dvakrát. Operátor obě platby vidí, "
             "ale neví, jak postupovat, slíbí prověření a zpětné volání oddělení plateb."),
-    "fix": ("Zákaznici nebo zákazníkovi dnes ráno odešlo inkaso za fakturu dvakrát. Operátor ověří duplicitu, "
+    "fix": ("Volajícímu dnes ráno odešlo inkaso za fakturu dvakrát. Operátor ověří duplicitu, "
             "založí žádost o vrácení přeplatku, zákazník dostane potvrzení v SMS a peníze přijdou do pěti pracovních dnů."),
 }
 
@@ -61,6 +61,14 @@ def llm_url() -> str:
 
 def llm_model() -> str:
     return os.environ.get("SYNTH_LLM_MODEL", "qwen3-30b-a3b")
+
+
+REGION_LABEL = {r["id"]: r["label"] for r in world.REGIONS}
+
+
+def _date_cs(iso: str) -> str:
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{d}. {m}. {y}"
 
 
 def target_turns(duration_s: int) -> int:
@@ -75,7 +83,9 @@ def build_prompt(row: dict, meta: dict) -> str:
     lines = [
         f"Hovor na linku Jiskra Mobil. {ag.capitalize()} se jmenuje {agent['name']} a představí se celým jménem.",
         f"Volá {'zákaznice' if cg == 'f' else 'zákazník'} {c['name']} "
-        f"({'mluví v ženském rodě' if cg == 'f' else 'mluví v mužském rodě'}), kraj: {c['region']}.",
+        f"({'mluví v ženském rodě' if cg == 'f' else 'mluví v mužském rodě'}), {REGION_LABEL[c['region']]}.",
+        f"Údaje pro ověření: datum narození {_date_cs(c['birth_date'])}, zákaznické číslo {c['customer_no']} "
+        f"(vyslovuje se po číslicích, piš slovy), adresa {c['address']}. Jiné osobní údaje si nevymýšlej.",
     ]
     if c.get("device"):
         dev = world.DEVICE[c["device"]]["label"]

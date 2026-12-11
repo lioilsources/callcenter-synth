@@ -58,7 +58,7 @@ def hero_audio(h: dict, tts: audio.PiperTTS) -> Path:
     agent_g = world.agent_gender(h["agent_id"])
     key = hashlib.sha1(json.dumps([tts.voice(agent_g), tts.voice(h["customer_gender"]),
                                    [(t["speaker"], t.get("say") or t["text"], t["text"]) for t in h["turns"]],
-                                   audio.PAUSE_S, audio.NOISE_DBFS], ensure_ascii=False).encode()).hexdigest()
+                                   audio.PAUSE_S, audio.NOISE_DBFS, audio.MIX_GAIN], ensure_ascii=False).encode()).hexdigest()
     d = CACHE / "audio" / h["id"]
     stamp = d / "_key"
     if stamp.exists() and stamp.read_text() == key and (d / f"{h['id']}.wav").exists():

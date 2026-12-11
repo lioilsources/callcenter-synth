@@ -24,6 +24,7 @@ LEAD_S = 0.6
 TAIL_S = 0.8
 PAUSE_S = (0.2, 0.6)
 NOISE_DBFS = -45.0
+MIX_GAIN = 0.6
 PEAK_RATE = 20
 
 
@@ -147,7 +148,7 @@ def render_call(call: dict, customer_gender: str, out_dir: Path, tts: PiperTTS) 
     mix = np.zeros((int(np.ceil(total * OUT_SR)), 2), np.float32)
     for spk, t0, _, a in spans:
         i = int(round(t0 * OUT_SR))
-        mix[i: i + len(a), 0 if spk == "agent" else 1] += a * 0.8
+        mix[i: i + len(a), 0 if spk == "agent" else 1] += a * MIX_GAIN
 
     seed = int(hashlib.sha1(cid.encode()).hexdigest()[:8], 16)
     final = telephone(mix, OUT_SR, seed)
