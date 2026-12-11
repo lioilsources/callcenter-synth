@@ -1,6 +1,6 @@
 # H1 – První úspěšné řešení poruchy WX-300
 
-Čas scénáře 14:05:00 · délka 2:56 (Piper) · operátor **Jana Kolářová** · zákazník **Zdeněk Hrachovec** (Brno)
+Čas scénáře 14:05:00 · délka 2:57 (Piper) · operátor **Jana Kolářová** · zákazník **Zdeněk Hrachovec** (Brno)
 
 Výsledek: `fixed_on_call`, vyřešeno: ano · nálada -2 → 2
 
@@ -22,7 +22,7 @@ Zdroj pravdy je `scenario/hero/H1.yaml`; tento soubor se generuje (`uv run synth
 9. **Jana K.:** Děkuji. A jak teď svítí kontrolky? Hlavně ta druhá zleva, s nápisem Internet.
 10. **Zákazník:** Ta bliká. Oranžově. Pořád dokola, celou dobu.
 11. **Jana K.:** Oranžově blikající Internet znamená, že se modem nespojí s naší sítí. Podívám se do Vzdálené správy. Chvilku strpení.
-12. **Zákazník:** Hm. Dobře.
+12. **Zákazník:** Dobře, čekám.
 13. **Jana K.:** Modem si dnes nainstaloval nový firmware, verzi tři celá dva celá jedna. A typ připojení je přepnutý na Automaticky. Vaše linka ale potřebuje VDSL.
    <br>_TTS čte:_ Modem si dnes nainstaloval nový firmware, verzi tři celá dva celá jedna. A typ připojení je přepnutý na Automaticky. Vaše linka ale potřebuje vé dé es el.
 14. **Zákazník:** A to jsem tam přepnul já? Já jsem na nic nesahal.

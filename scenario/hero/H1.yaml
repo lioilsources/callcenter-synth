@@ -75,7 +75,7 @@ turns:
   - speaker: agent      # 11
     text: Oranžově blikající Internet znamená, že se modem nespojí s naší sítí. Podívám se do Vzdálené správy. Chvilku strpení.
   - speaker: customer   # 12
-    text: Hm. Dobře.
+    text: Dobře, čekám.
   - speaker: agent      # 13
     text: Modem si dnes nainstaloval nový firmware, verzi tři celá dva celá jedna. A typ připojení je přepnutý na Automaticky. Vaše linka ale potřebuje VDSL.
   - speaker: customer   # 14
