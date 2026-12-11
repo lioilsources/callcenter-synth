@@ -20,6 +20,8 @@ SYSTEM = (
     "Píšeš realistické přepisy telefonních hovorů na zákaznickou linku fiktivního operátora Jiskra Mobil. "
     "Piš přirozenou mluvenou češtinou, krátké věty, bez scénických poznámek, bez emotikonů a bez odrážek. "
     "Všechna čísla, částky, data a časy piš slovy (např. „tisíc dvě stě korun“, „čtrnáctého června“). "
+    "Piš gramaticky správně, data řekni běžně („devatenáctého května devatenáct set osmdesát devět“). "
+    "Nevymýšlej žádná telefonní čísla ani čísla bankovních účtů; když je potřeba, řekni třeba „to číslo, které jste mi poslal“. "
     "Názvy zařízení piš přesně (WX-300, WX-200, TB-10, Orbit 5G, Lumio S8, Kvant 12). "
     "Vrať jen JSON objekt tvaru {\"turns\": [{\"speaker\": \"agent\"|\"customer\", \"text\": \"…\"}]}."
 )
@@ -81,6 +83,7 @@ def build_prompt(row: dict, meta: dict) -> str:
     cg = meta.get("gender", "m")
     c = row["customer"]
     lines = [
+        f"Hovor proběhl {_date_cs(row['date'])}; data v hovoru (faktury, termíny) vztahuj k tomuto dni.",
         f"Hovor na linku Jiskra Mobil. {ag.capitalize()} se jmenuje {agent['name']} a představí se celým jménem.",
         f"Volá {'zákaznice' if cg == 'f' else 'zákazník'} {c['name']} "
         f"({'mluví v ženském rodě' if cg == 'f' else 'mluví v mužském rodě'}), {REGION_LABEL[c['region']]}.",
