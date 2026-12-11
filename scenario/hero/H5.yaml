@@ -1,0 +1,78 @@
+# H5 — incident A, modem offline in remote management → escalation, unresolved. Scenario time 14:15:00.
+# Shows that unresolved calls never become hints.
+id: H5
+title: Modem offline, eskalace na techniky
+t_start: 51300          # 14:15:00
+agent_id: a11           # Veronika Holubová
+customer_gender: m
+customer:
+  name: Milan Šafránek
+  customer_no: "82640591"
+  region: olomoucky
+  device: WX-300
+  firmware: 3.2.1
+  tariff: jiskra-doma-tv
+  phone: "+420 199 025 761"
+  birth_date: "1966-01-30"
+  address: Pod Vysílačem 41, Olomouc
+topic: internet_porucha
+incident: A
+phase: post_hint
+resolved: false
+resolution_type: escalated
+sentiment: {start: -1, end: -1}
+truth:
+  issue_signature: nefunguje internet ani TV, WX-300 bliká oranžově, modem nedostupný ve Vzdálené správě
+  cluster_key: A
+  steps:
+    - Ověřte totožnost zákazníka.
+    - Pokuste se změnit typ připojení ve Vzdálené správě.
+    - Modem je offline, nechte zákazníka modem restartovat.
+    - Eskalujte případ technické podpoře, technik zavolá další den dopoledne.
+qa_expected:
+  greeting: {pass: true, evidence_seq: 1}
+  identity_check: {pass: true, evidence_seq: 3}
+  empathy: {pass: true, evidence_seq: 11}
+  clear_steps: {pass: true, evidence_seq: 7}
+  recap: {pass: true, evidence_seq: 13}
+  closing: {pass: true, evidence_seq: 15}
+questions:
+  - q: Proč operátorka nemohla změnit nastavení modemu na dálku?
+    a: Modem se ve Vzdálené správě nehlásil, byl úplně offline [s5, s7].
+  - q: Kolikrát zákazník modem restartoval, než zavolal?
+    a: Třikrát [s2].
+  - q: Co se s případem stane dál?
+    a: Je předaný technické podpoře, technik zavolá zítra dopoledne [s9, s13].
+  - q: Co má zákazník udělat, když se kontrolka mezitím rozsvítí zeleně?
+    a: Zavolat na linku, eskalace se zruší [s13].
+turns:
+  - speaker: agent      # 1
+    text: Jiskra Mobil, dobrý den, Veronika Holubová. Co pro vás můžu udělat?
+  - speaker: customer   # 2
+    text: Dobrý den. Nejde mi internet ani televize. Na modemu WX-300 bliká oranžově kontrolka Internet. Restartoval jsem ho třikrát.
+  - speaker: agent      # 3
+    text: To mě mrzí. Nejdřív vás ověřím, řekněte mi prosím datum narození.
+  - speaker: customer   # 4
+    text: Třicátého ledna devatenáct set šedesát šest.
+  - speaker: agent      # 5
+    text: Děkuji, pane Šafránku. Tohle dnes řešíme častěji, zkusím změnit nastavení ve Vzdálené správě. Hm. Váš modem se ve Vzdálené správě vůbec nehlásí.
+  - speaker: customer   # 6
+    text: A co to znamená?
+  - speaker: agent      # 7
+    text: Bez spojení s modemem nastavení na dálku nezměním. Zkuste ho prosím vypnout, deset vteřin počkat a zase zapnout. Já to tu sleduji.
+  - speaker: customer   # 8
+    text: Tak. Zase bliká oranžově.
+  - speaker: agent      # 9
+    text: Pořád se nepřipojil. Bohužel to dnes po telefonu nevyřeším. Předám to technické podpoře a technik vám zavolá zítra dopoledne.
+  - speaker: customer   # 10
+    text: Zítra? Takže budu celý den bez internetu? To je teda služba.
+  - speaker: agent      # 11
+    text: Rozumím, že je to nepříjemné. Za dny bez připojení vám poznačím kompenzaci na příští fakturu.
+  - speaker: customer   # 12
+    text: No dobře. A co mám dělat do té doby?
+  - speaker: agent      # 13
+    text: Nechte modem zapnutý. Kdyby se kontrolka mezitím rozsvítila zeleně, zavolejte nám a eskalaci zrušíme. Shrnu to. Případ je předaný technické podpoře a technik vám zavolá zítra dopoledne.
+  - speaker: customer   # 14
+    text: Tak jo. Na shledanou.
+  - speaker: agent      # 15
+    text: Na shledanou, hezký den.

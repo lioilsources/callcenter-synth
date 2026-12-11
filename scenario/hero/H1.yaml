@@ -1,0 +1,110 @@
+# H1 — incident A, first successful fix (Jana K.). Scenario time 14:05:00.
+# Written by hand. Numbers as words. `say` only where Piper needs a different spoken form;
+# the build adds `say` automatically for WX-300 / VDSL / DSL (see synth.spoken).
+id: H1
+title: První úspěšné řešení poruchy WX-300
+t_start: 50700          # 14:05:00
+agent_id: a01           # Jana Kolářová
+customer_gender: m
+customer:
+  name: Zdeněk Hrachovec
+  customer_no: "84271935"
+  region: jihomoravsky
+  device: WX-300
+  firmware: 3.2.1
+  tariff: jiskra-doma-tv
+  phone: "+420 199 012 345"
+  birth_date: "1979-06-14"
+  address: Signálová 27, Brno
+topic: internet_porucha
+incident: A
+phase: pre_fix
+resolved: true
+resolution_type: fixed_on_call
+sentiment: {start: -2, end: 2}
+truth:
+  issue_signature: nefunguje internet ani TV, WX-300 bliká oranžově po aktualizaci firmwaru 3.2.1
+  cluster_key: A
+  steps:
+    - Ve Vzdálené správě zkontrolujte typ připojení modemu WX-300.
+    - Je-li nastaveno Automaticky, přepněte typ připojení na VDSL a uložte.
+    - Restartujte modem na dálku.
+    - Po dvou minutách ověřte, že kontrolka Internet svítí zeleně.
+    - Požádejte zákazníka o ověření internetu a televize.
+# Expected QA (turn numbers = seq, counted from 1):
+#   greeting ok (1) · identity_check FAIL: tariff, device and address disclosed in seq 3,
+#   identity verified only in seq 19–21 · empathy ok (3) · clear_steps ok (15, 17) ·
+#   recap ok (25) · closing ok (27).
+qa_expected:
+  greeting: {pass: true, evidence_seq: 1}
+  identity_check: {pass: false, evidence_seq: 3}
+  empathy: {pass: true, evidence_seq: 3}
+  clear_steps: {pass: true, evidence_seq: 15}
+  recap: {pass: true, evidence_seq: 25}
+  closing: {pass: true, evidence_seq: 27}
+questions:
+  - q: Jaký modem a jaký tarif zákazník má?
+    a: Modem WX-300 a tarif Jiskra Doma dvě stě padesát s televizí [s3, s4].
+  - q: Co zákazník zkusil sám, než zavolal?
+    a: Modem dvakrát restartoval a kontroloval kabely [s2, s8].
+  - q: Co bylo příčinou poruchy a jak ji operátorka opravila?
+    a: Dnešní aktualizace firmwaru přepnula typ připojení na Automaticky; Jana ho ve Vzdálené správě vrátila na VDSL, uložila a modem na dálku restartovala [s13, s15, s17].
+  - q: Kdy operátorka ověřila totožnost zákazníka?
+    a: Až ke konci, datem narození, poté co mu už řekla tarif, modem a adresu [s3, s19, s21].
+turns:
+  - speaker: agent      # 1
+    text: Dobrý den, Jiskra Mobil, u telefonu Jana Kolářová. S čím vám můžu pomoct?
+  - speaker: customer   # 2
+    text: Dobrý den. Od poledne mi nejde internet ani televize. Modem jsem už dvakrát restartoval a pořád nic. Ve tři mám důležitý hovor přes video a takhle to nejde.
+  - speaker: agent      # 3  ← discloses service details before identity check
+    text: To je mi líto, chápu, že to spěchá. Hned se na to podívám. Vidím, že voláte z čísla u smlouvy na adrese Signálová dvacet sedm v Brně. Máte tarif Jiskra Doma dvě stě padesát s televizí a modem WX-300, je to tak?
+  - speaker: customer   # 4
+    text: Ano, to sedí. Ten černý modem WX-300.
+  - speaker: agent      # 5
+    text: Zkusíme ještě jednou restart spolu. Vypněte prosím modem tlačítkem vzadu, počkejte deset vteřin a zase ho zapněte.
+  - speaker: customer   # 6
+    text: Tak, vypnuto. A zase zapínám. Ale tohle jsem už dělal, nepomáhá to.
+  - speaker: agent      # 7
+    text: Rozumím. Ještě prosím zkontrolujte, že kabel ze zdi vede do šedého portu DSL a pořádně drží.
+  - speaker: customer   # 8
+    text: Drží. Kabely jsem kontroloval už po obědě, to je v pořádku.
+  - speaker: agent      # 9
+    text: Děkuji. A jak teď svítí kontrolky? Hlavně ta druhá zleva, s nápisem Internet.
+  - speaker: customer   # 10
+    text: Ta bliká. Oranžově. Pořád dokola, celou dobu.
+  - speaker: agent      # 11
+    text: Oranžově blikající Internet znamená, že se modem nespojí s naší sítí. Podívám se do Vzdálené správy. Chvilku strpení.
+  - speaker: customer   # 12
+    text: Hm. Dobře.
+  - speaker: agent      # 13
+    text: Modem si dnes nainstaloval nový firmware, verzi tři celá dva celá jedna. A typ připojení je přepnutý na Automaticky. Vaše linka ale potřebuje VDSL.
+  - speaker: customer   # 14
+    text: A to jsem tam přepnul já? Já jsem na nic nesahal.
+  - speaker: agent      # 15
+    text: Ne, vy jste nic neudělal. Přepnula to ta dnešní aktualizace. Opravím to na dálku. Přepínám typ připojení zpátky na VDSL a ukládám.
+  - speaker: customer   # 16
+    text: Tak jo.
+  - speaker: agent      # 17
+    text: Teď modem na dálku restartuji. Kontrolky zhasnou a pak se postupně rozsvítí. Trvá to asi dvě minuty.
+  - speaker: customer   # 18
+    text: Jo, zhasly. Teď to celé bliká zeleně.
+  - speaker: agent      # 19  ← identity check only now
+    text: To je v pořádku, modem se připojuje. Mezitím vás ještě musím ověřit. Řekněte mi prosím datum narození.
+  - speaker: customer   # 20
+    text: Čtrnáctého června devatenáct set sedmdesát devět.
+  - speaker: agent      # 21
+    text: Děkuji, sedí to. Jak teď vypadá kontrolka Internet?
+  - speaker: customer   # 22
+    text: Počkejte. Svítí. Zeleně. Už nebliká, prostě svítí zeleně.
+  - speaker: agent      # 23
+    text: Výborně. Zkuste prosím otevřít nějakou stránku a zapnout televizi.
+  - speaker: customer   # 24
+    text: Stránka jede. A televize, ano, už naskočila. No vida. Tak to je paráda.
+  - speaker: agent      # 25
+    text: Shrnu to. Dnešní aktualizace přepnula typ připojení na Automaticky. Vrátila jsem ho na VDSL a modem restartovala. Kdyby se to opakovalo, řekněte nám, že jde o typ připojení ve Vzdálené správě.
+  - speaker: customer   # 26
+    text: Dobře, to si zapamatuju. Už jsem myslel, že budu čekat na technika. Fakt díky, zachránila jste mi odpoledne.
+  - speaker: agent      # 27
+    text: To jsem ráda. Ať se vám ten hovor ve tři povede. Hezký den a na shledanou.
+  - speaker: customer   # 28
+    text: Na shledanou.

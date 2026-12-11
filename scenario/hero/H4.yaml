@@ -1,0 +1,80 @@
+# H4 — incident B (double direct debit), first resolution. Scenario time 14:32:00.
+id: H4
+title: Dvojí stržení inkasa, první řešení
+t_start: 52320          # 14:32:00
+agent_id: a12           # Radek Zeman
+customer_gender: f
+customer:
+  name: Michaela Kopřivová
+  customer_no: "83116720"
+  region: pardubicky
+  device: null
+  firmware: null
+  tariff: jiskra-neon
+  phone: "+420 199 081 556"
+  birth_date: "1990-08-09"
+  address: Optická 5, Pardubice
+topic: vyuctovani
+incident: B
+phase: pre_fix
+resolved: true
+resolution_type: fixed_on_call
+sentiment: {start: -1, end: 1}
+truth:
+  issue_signature: inkaso za listopadovou fakturu strženo dvakrát ve stejný den
+  cluster_key: B
+  steps:
+    - Ověřte v historii plateb, že inkaso k faktuře proběhlo dvakrát.
+    - Založte žádost o vrácení přeplatku na účet, ze kterého inkaso odešlo.
+    - Zkontrolujte, že inkaso na další měsíc je nastavené jen jednou.
+    - Ověřte, že zákazníkovi přišlo potvrzení žádosti v SMS.
+    - Sdělte, že peníze přijdou do pěti pracovních dnů.
+qa_expected:
+  greeting: {pass: true, evidence_seq: 1}
+  identity_check: {pass: true, evidence_seq: 3}
+  empathy: {pass: true, evidence_seq: 3}
+  clear_steps: {pass: true, evidence_seq: 7}
+  recap: {pass: true, evidence_seq: 13}
+  closing: {pass: true, evidence_seq: 15}
+questions:
+  - q: Kolik zákaznice zaplatila navíc?
+    a: Tisíc dvě stě devadesát korun, inkaso za fakturu odešlo dvakrát [s2, s5].
+  - q: Jak operátor zákaznici ověřil?
+    a: Zákaznickým číslem a datem narození [s3, s4].
+  - q: Do kdy a kam dostane zákaznice peníze zpět?
+    a: Do pěti pracovních dnů na účet, ze kterého inkaso odešlo [s7].
+  - q: Jak se zákaznice dozví, že žádost byla založena?
+    a: Přijde jí potvrzení v SMS s číslem žádosti [s11, s12].
+turns:
+  - speaker: agent      # 1
+    text: Dobrý den, Jiskra Mobil, Radek Zeman. Co pro vás můžu udělat?
+  - speaker: customer   # 2
+    text: Dobrý den. Dneska ráno mi z účtu odešly dvě stejné platby za vaši fakturu. Dvakrát tisíc dvě stě devadesát korun. Inkaso mám nastavené už roky, ale tohle se mi ještě nestalo.
+  - speaker: agent      # 3
+    text: To je nepříjemné, hned to prověřím. Nejdřív vás ověřím. Řekněte mi prosím zákaznické číslo a datum narození.
+  - speaker: customer   # 4
+    text: Zákaznické číslo osm tři jedna jedna šest sedm dva nula. Narozená devátého srpna devatenáct set devadesát.
+  - speaker: agent      # 5
+    text: Děkuji, paní Kopřivová. Vidím fakturu za listopad na tisíc dvě stě devadesát korun. A opravdu, inkaso k ní přišlo dvakrát, obě platby dnes v šest ráno.
+  - speaker: customer   # 6
+    text: No vidíte. A teď mi ty peníze na účtu chybí. Kdy mi to vrátíte?
+  - speaker: agent      # 7
+    text: Zakládám žádost o vrácení přeplatku. Peníze vám vrátíme na stejný účet, ze kterého inkaso odešlo, do pěti pracovních dnů.
+  - speaker: customer   # 8
+    text: Do pěti dnů. A nestrhne se to příští měsíc zase dvakrát?
+  - speaker: agent      # 9
+    text: Nemělo by. Podívám se ještě na inkaso na prosinec. Ano, je nastavená jen jedna platba.
+  - speaker: customer   # 10
+    text: Dobře. A dostanu nějaké potvrzení? Ať to mám černé na bílém.
+  - speaker: agent      # 11
+    text: Ano, potvrzení s číslem žádosti vám přijde v SMS během pár minut.
+    say: Ano, potvrzení s číslem žádosti vám přijde v esemesce během pár minut.
+  - speaker: customer   # 12
+    text: Už to přišlo. Žádost o vrácení přeplatku, ano, mám to tady.
+  - speaker: agent      # 13
+    text: Výborně. Shrnu to. Listopadové inkaso se strhlo dvakrát, druhou platbu vám vrátíme do pěti pracovních dnů na váš účet a potvrzení máte v SMS. Můžu ještě s něčím pomoct?
+    say: Výborně. Shrnu to. Listopadové inkaso se strhlo dvakrát, druhou platbu vám vrátíme do pěti pracovních dnů na váš účet a potvrzení máte v esemesce. Můžu ještě s něčím pomoct?
+  - speaker: customer   # 14
+    text: Ne, to je všechno. Děkuju, bylo to rychlejší, než jsem čekala.
+  - speaker: agent      # 15
+    text: Rádo se stalo. Hezký den, na shledanou.

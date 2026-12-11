@@ -1,0 +1,84 @@
+# H3 — roaming fee complaint, angry customer, resolved by callback. Scenario time 14:20:00.
+id: H3
+title: Reklamace roamingu, rozzlobený zákazník
+t_start: 51600          # 14:20:00
+agent_id: a05           # Kateřina Vaňková
+customer_gender: m
+customer:
+  name: Karel Bezděk
+  customer_no: "81938406"
+  region: praha
+  device: Lumio-S8
+  firmware: null
+  tariff: jiskra-plamen
+  phone: "+420 199 063 904"
+  birth_date: "1971-11-22"
+  address: Datová 112, Praha
+topic: roaming
+incident: null
+phase: null
+resolved: true
+resolution_type: callback
+sentiment: {start: -2, end: 0}
+truth:
+  issue_signature: reklamace roamingových dat mimo EU, balíček aktivovaný až po vzniku dat
+  cluster_key: roaming/poplatek
+  steps:
+    - Ověřte totožnost a najděte roamingové položky ve vyúčtování.
+    - Porovnejte čas aktivace balíčku s časem vzniku dat.
+    - Založte reklamaci roamingových dat.
+    - Domluvte zpětné volání reklamačního oddělení do tří pracovních dnů.
+    - Sdělte, že spornou částku do vyřízení platit nemusí.
+qa_expected:
+  greeting: {pass: true, evidence_seq: 1}
+  identity_check: {pass: true, evidence_seq: 3}
+  empathy: {pass: true, evidence_seq: 7}
+  clear_steps: {pass: true, evidence_seq: 13}
+  recap: {pass: true, evidence_seq: 15}
+  closing: {pass: true, evidence_seq: 17}
+questions:
+  - q: Kolik zákazník obvykle platí a kolik mu přišlo na faktuře?
+    a: Obvykle pět set korun, teď dva tisíce čtyři sta osmdesát korun [s2].
+  - q: Proč se roamingová data účtovala, i když měl zákazník balíček?
+    a: Balíček se aktivoval až večer, data vznikla už odpoledne po přistání [s7, s9].
+  - q: Co operátorka zákazníkovi slíbila a do kdy?
+    a: Reklamaci a zpětné volání reklamačního oddělení do tří pracovních dnů [s11, s13].
+  - q: Zmínil zákazník odchod ke konkurenci?
+    a: Ano, řekl, že pokud se to nevyřeší, odchází [s10].
+turns:
+  - speaker: agent      # 1
+    text: Jiskra Mobil, dobrý den, u telefonu Kateřina Vaňková. Jak vám můžu pomoct?
+  - speaker: customer   # 2
+    text: Dobrý den. Volám kvůli faktuře. Přišlo mi vyúčtování na dva tisíce čtyři sta osmdesát korun, normálně platím pět set. To je nějaký nesmysl.
+  - speaker: agent      # 3
+    text: Rozumím, taková částka člověka vyděsí. Než otevřu vyúčtování, musím vás ověřit. Řekněte mi prosím celé jméno a datum narození.
+  - speaker: customer   # 4
+    text: Karel Bezděk, dvacátého druhého listopadu devatenáct set sedmdesát jedna.
+  - speaker: agent      # 5
+    text: Děkuji, pane Bezděku. Vidím tu roamingová data z Turecka, celkem tisíc devět set osmdesát korun.
+  - speaker: customer   # 6
+    text: Ale já jsem si před odletem kupoval balíček na Turecko! Přesně kvůli tomuhle. Člověk si zaplatí balíček a stejně ho oberete. To je fakt skandál.
+  - speaker: agent      # 7
+    text: Chápu, že vás to rozčílilo, podívám se na to pořádně. Balíček Svět jeden giga máte koupený osmého listopadu ve dvaadvacet hodin. Data na faktuře ale vznikla už odpoledne téhož dne.
+  - speaker: customer   # 8
+    text: Odpoledne? To jsme přistáli v Antalyi a já jen zapnul telefon. Nic jsem nestahoval.
+  - speaker: agent      # 9
+    text: Telefon po zapnutí často sám stahuje aktualizace a zálohuje fotky. Balíček se ale aktivoval až večer, takže ta data se účtovala podle ceníku.
+  - speaker: customer   # 10
+    text: No to mi nikdo neřekl. Tak to já platit nebudu. Jestli to nevyřešíte, odcházím jinam.
+  - speaker: agent      # 11
+    text: Rozumím. Založím reklamaci těch roamingových dat. Jsou tam okolnosti, které musí posoudit reklamační oddělení, a to se vám ozve.
+  - speaker: customer   # 12
+    text: A kdy? Za měsíc?
+  - speaker: agent      # 13
+    text: Do tří pracovních dnů vám zavolá kolega z reklamačního oddělení. Číslo reklamace vám přijde zprávou. Spornou částku mezitím platit nemusíte, uhraďte jen běžný paušál.
+  - speaker: customer   # 14
+    text: Hm. Dobře. Takže paušál zaplatím a ten roaming ne.
+  - speaker: agent      # 15
+    text: Přesně tak. Shrnu to. Reklamace roamingových dat z Turecka je založená, do tří pracovních dnů vám zavolá reklamační oddělení a do té doby platíte jen paušál. A příště doporučuji koupit balíček den před odletem.
+  - speaker: customer   # 16
+    text: Dobře. Tak jsem zvědavý. Ale děkuju, že jste mi to aspoň vysvětlila.
+  - speaker: agent      # 17
+    text: Rádo se stalo. Přeji vám hezký den, na shledanou.
+  - speaker: customer   # 18
+    text: Na shledanou.

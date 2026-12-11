@@ -1,0 +1,75 @@
+# H2 — incident A, Petr follows the live hint from H1. Scenario time 14:09:30.
+# The customer's second turn alone carries the symptoms (no internet, TV, orange blinking light,
+# WX-300); together with turn 2 that is well over 12 customer words, so the live hint fires there.
+id: H2
+title: Nápověda od kolegyně, vyřešeno za minutu
+t_start: 50970          # 14:09:30
+agent_id: a02           # Petr Šimek
+customer_gender: f
+customer:
+  name: Hana Hrušková
+  customer_no: "85503172"
+  region: zlinsky
+  device: WX-300
+  firmware: 3.2.1
+  tariff: jiskra-doma-tv
+  phone: "+420 199 047 218"
+  birth_date: "1984-03-03"
+  address: Na Vlnách 8, Zlín
+topic: internet_porucha
+incident: A
+phase: post_hint
+resolved: true
+resolution_type: fixed_on_call
+sentiment: {start: -1, end: 2}
+truth:
+  issue_signature: nefunguje internet ani TV, WX-300 bliká oranžově po aktualizaci firmwaru 3.2.1
+  cluster_key: A
+  steps:
+    - Ve Vzdálené správě zkontrolujte typ připojení modemu WX-300.
+    - Je-li nastaveno Automaticky, přepněte typ připojení na VDSL a uložte.
+    - Restartujte modem na dálku.
+    - Ověřte, že kontrolka Internet svítí zeleně a jde internet i televize.
+qa_expected:
+  greeting: {pass: true, evidence_seq: 1}
+  identity_check: {pass: true, evidence_seq: 5}
+  empathy: {pass: true, evidence_seq: 5}
+  clear_steps: {pass: true, evidence_seq: 9}
+  recap: {pass: true, evidence_seq: 11}
+  closing: {pass: true, evidence_seq: 13}
+questions:
+  - q: Od kdy zákaznici nefunguje internet?
+    a: Od oběda [s4].
+  - q: Jak svítila kontrolka na modemu?
+    a: Kontrolka Internet blikala oranžově [s4].
+  - q: Co operátor ve Vzdálené správě změnil?
+    a: Přepnul typ připojení z Automaticky zpět na VDSL, uložil a modem na dálku restartoval [s7].
+  - q: Jak operátor ověřil totožnost zákaznice?
+    a: Datem narození, ještě než začal s opravou [s5, s6].
+turns:
+  - speaker: agent      # 1
+    text: Jiskra Mobil, dobrý den, tady Petr Šimek. Co pro vás můžu udělat?
+  - speaker: customer   # 2
+    text: Dobrý den, tady Hrušková. Mám problém s internetem doma.
+  - speaker: agent      # 3
+    text: Dobře, paní Hrušková. Co přesně se děje?
+  - speaker: customer   # 4
+    text: Od oběda mi nejde internet a nejde ani televize. Na modemu, je to ten WX-300, bliká oranžově kontrolka Internet. Restart jsem už zkoušela a nepomohl.
+  - speaker: agent      # 5
+    text: To mě mrzí, hned se na to podíváme. Nejdřív vás prosím ověřím, řekněte mi datum narození.
+  - speaker: customer   # 6
+    text: Třetího března devatenáct set osmdesát čtyři.
+  - speaker: agent      # 7
+    text: Děkuji. Ve Vzdálené správě vidím typ připojení Automaticky. Vracím ho na VDSL, ukládám a modem na dálku restartuji.
+  - speaker: customer   # 8
+    text: Aha. A mám něco dělat já?
+  - speaker: agent      # 9
+    text: Nemusíte nic. Jen sledujte kontrolku Internet, za chvíli by měla svítit zeleně.
+  - speaker: customer   # 10
+    text: Kontrolky zhasly. A teď, ano, svítí zeleně. A televize už taky jde.
+  - speaker: agent      # 11
+    text: Výborně. Typ připojení přepnula dnešní aktualizace firmwaru. Můžu ještě s něčím pomoct?
+  - speaker: customer   # 12
+    text: Ne, to je všechno. Děkuju, to bylo rychlé.
+  - speaker: agent      # 13
+    text: Není zač. Hezký den, na shledanou.

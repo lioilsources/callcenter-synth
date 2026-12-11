@@ -5,3 +5,6 @@ cache/
 .env
 *.wav
 *.mp3
+run/
+*.egg-info/
+.pytest_cache/
